@@ -1,3 +1,4 @@
+import { basePath } from "@/basePath";
 import sizes from "./cutout-sizes.json";
 
 /**
@@ -37,7 +38,7 @@ const origin: Record<string, { credit: string; sourceUrl: string }> = {
 
 export const photoBySlug = new Map<string, Photo>(
   Object.entries(sizes).map(([slug, s]) => {
-    const files = s.widths.map((w) => `/images/cutouts/${slug}-${w}.webp`);
+    const files = s.widths.map((w) => `${basePath}/images/cutouts/${slug}-${w}.webp`);
     return [
       slug,
       {

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Russo_One } from "next/font/google";
 import "./globals.css";
+import { basePath } from "@/basePath";
 import { Wordmark } from "@/components/Wordmark";
 
 const archivo = Archivo({
@@ -26,7 +27,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fostex-tape-museum.example"),
+  metadataBase: new URL("https://zagarzg.github.io/fostex-tape-museum"),
   title: "Fostex Tape Museum",
   description: "Every Fostex open-reel tape recorder from 1981 to 1991, from the A-2 to the G-24S, on one scrolling timeline.",
   openGraph: {
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     type: "website",
     images: ["/images/cutouts/b-16-1400.webp"],
   },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: `${basePath}/icon.svg` },
 };
 
 export const viewport: Viewport = {
@@ -54,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
           <div className="wrap flex h-16 items-center">
-            <a href="/" className="pointer-events-auto text-xl md:text-2xl" aria-label="Fostex Tape Museum, back to the start">
+            <a href={`${basePath}/`} className="pointer-events-auto text-xl md:text-2xl" aria-label="Fostex Tape Museum, back to the start">
               <Wordmark compact />
             </a>
           </div>

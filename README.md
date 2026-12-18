@@ -4,6 +4,8 @@ An online museum of Fostex open-reel tape recorders: 15 machines, from the A-2 o
 
 ![The B-16 on the timeline, with its year, format and transport keys](docs/screenshots/machine.jpg)
 
+**Visit it: https://zagarzg.github.io/fostex-tape-museum/**
+
 ## What you can do
 
 - **Run the tape.** Scroll, use the arrow keys, or press the transport keys: Play gives a tour of every machine, Rewind and Fast Forward wind to either end.
@@ -40,6 +42,10 @@ npm start        # serve out/ locally
 ```
 
 `npm run build` also runs `scripts/flatten-rsc.mjs`, which writes the flat route-data files Next 16's client router requests, so links navigate without full reloads on plain static hosts.
+
+## Publishing
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`). Pages serves it from a subfolder, so the build sets `NEXT_PUBLIC_BASE_PATH`; links to files in `public/` must start with `basePath` from `src/basePath.ts`.
 
 ## Where things live
 
